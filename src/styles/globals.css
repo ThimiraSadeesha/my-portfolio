@@ -89,3 +89,23 @@
 @utility button-quiet {
   @apply inline-flex items-center justify-center rounded-full border border-accent/40 bg-ground px-6 py-3 font-semibold text-accent transition-[scale,background-color] hover:scale-[1.04] hover:bg-tint;
 }
+
+/* Endless row: two identical lists side by side, shifted by one list width. */
+@utility marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+  .marquee-group:hover & {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    width: auto;
+    animation: none !important;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

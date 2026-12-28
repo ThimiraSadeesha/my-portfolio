@@ -81,36 +81,42 @@ export const TECH = {
 
 export type Tech = keyof typeof TECH;
 
-export const SKILLS: { group: string; items: Tech[] }[] = [
-  {
-    group: "Languages",
-    items: ["Go", "TypeScript", "Rust", "Java", "Python", "Dart"],
-  },
-  {
-    group: "Backend",
-    items: ["NestJS", "Node.js", "Spring Boot", "FastAPI"],
-  },
-  {
-    group: "Web and mobile",
-    items: ["Next.js", "React", "Angular", "Vue", "Flutter", "Tailwind CSS"],
-  },
-  {
-    group: "Databases and messaging",
-    items: ["MySQL", "PostgreSQL", "MongoDB", "Redis", "RabbitMQ", "MQTT"],
-  },
-  {
-    group: "Automation, cloud and tools",
-    items: [
-      "n8n",
-      "Kubernetes",
-      "Docker",
-      "AWS",
-      "GitHub Actions",
-      "Nginx",
-      "Linux",
-      "Grafana",
-      "Git",
-      "Postman",
-    ],
-  },
+/** The two moving rows in the Skills section. Keep them similar in length. */
+export const SKILL_ROWS: Tech[][] = [
+  [
+    "Go",
+    "TypeScript",
+    "Rust",
+    "Java",
+    "Python",
+    "Dart",
+    "NestJS",
+    "Node.js",
+    "Spring Boot",
+    "FastAPI",
+    "Next.js",
+    "React",
+    "Angular",
+    "Vue",
+    "Flutter",
+    "Tailwind CSS",
+  ],
+  [
+    "n8n",
+    "Kubernetes",
+    "Docker",
+    "AWS",
+    "GitHub Actions",
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "RabbitMQ",
+    "MQTT",
+    "Nginx",
+    "Linux",
+    "Grafana",
+    "Git",
+    "Postman",
+  ],
 ];

@@ -4,7 +4,7 @@ The portfolio of a Forward Deployed Software Engineer.
 
 ## Features
 
-- **Animation:** cursor trail, scroll-drawn timeline and staggered reveals, all respecting reduced-motion settings.
+- **Animation:** cursor trail, scroll-drawn timeline, moving skill rows and staggered reveals, all respecting reduced-motion settings.
 - **Curated projects:** the list lives in [`src/data/projects.ts`](src/data/projects.ts).
 - **Contact form:** Nodemailer, with validation and rate limiting.
 - **Light and dark themes**, keyboard focus styles and reduced-motion support.
