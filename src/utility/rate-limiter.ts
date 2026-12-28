@@ -12,7 +12,7 @@ const RATE_LIMITER_EXPIRY_DATE_COOKIE_NAME = "userUuid_expires" as const;
 type options = {
   uniqueTokenPerInterval?: number;
   interval?: number;
-  getUserId: (req: NextApiRequest, res: NextApiResponse) => string; // eslint-disable-line no-unused-vars
+  getUserId: (req: NextApiRequest, res: NextApiResponse) => string;
 };
 
 export function rateLimiterApi(options?: options) {
@@ -39,7 +39,7 @@ export function rateLimiterApi(options?: options) {
           tokenCount[0] += 1;
 
           const currentUsage = tokenCount[0];
-          const isRateLimited = currentUsage >= limit;
+          const isRateLimited = currentUsage > limit;
           res.setHeader("X-RateLimit-Limit", limit);
           res.setHeader(
             "X-RateLimit-Remaining",

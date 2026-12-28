@@ -1,57 +1,49 @@
-import ContactButton from "@/components/contact-form/contact-button";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+
+import { ContactButton } from "@/components/contact-dialog";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
+
+const LINKS = [
+  { label: "GitHub", href: siteMetadata.github, icon: FaGithub },
+  { label: "LinkedIn", href: siteMetadata.linkedin, icon: FaLinkedin },
+  { label: "X", href: siteMetadata.twitter, icon: FaXTwitter },
+];
 
 export default function Footer() {
   return (
-    <footer className="flex w-full flex-col items-center gap-20 bg-transparent px-6 py-8 sm:px-14 md:px-20">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 rounded-2xl bg-accent p-8 text-background sm:p-12 md:gap-12 lg:p-20">
-        <div className="text-center">
-          <span className="inline-block rounded-full bg-background px-3 py-1 text-xs font-semibold uppercase text-accent md:text-sm lg:text-base">
-            Get in touch
-          </span>
-        </div>
-        {/*<a*/}
-        {/*  href={`mailto:${siteMetadata.email}`}*/}
-        {/*  target="_blank"*/}
-        {/*  className="mb-6 cursor-pointer text-center text-2xl font-bold underline sm:text-4xl lg:text-5xl"*/}
-        {/*>*/}
-        {/*  <span>ThimiraS@dev.com</span>*/}
-        {/*  /!*<br />*!/*/}
-        {/*  /!*<span>gmail.com</span>*!/*/}
-        {/*</a>*/}
-        <div className="flex justify-center">
-          <ContactButton />
-        </div>
+    <footer className="shell pb-8">
+      <div className="flex flex-col items-center rounded-3xl px-6 py-16 text-center teal-block sm:py-24">
+        <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          Get in touch
+        </h2>
+        <p className="mt-5 text-lg">
+          Send me a message, or write to{" "}
+          <a
+            href={`mailto:${siteMetadata.email}`}
+            className="font-semibold underline underline-offset-4"
+          >
+            {siteMetadata.email}
+          </a>
+        </p>
+        <ContactButton className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-lg font-semibold text-[hsl(183_65%_27%)] transition-transform hover:scale-[1.04] focus-visible:outline-white" />
       </div>
-      <div className="flex w-full flex-col items-center justify-between gap-8 text-center  md:flex-row md:justify-between lg:mx-auto lg:max-w-7xl">
-        <span className="text-foreground">©2024 Thimira Sadeesha</span>
-        <div className="flex gap-8">
-          <a
-            href={siteMetadata.github}
-            target="_blank"
-            className="h-6 w-6"
-            aria-label="link to Github"
-          >
-            <GithubIcon className="text-accent transition-colors duration-150 hover:text-accent-foreground" />
-          </a>
-          <a
-            href={siteMetadata.twitter}
-            target="_blank"
-            className="h-6 w-6"
-            aria-label="link to Twitter"
-          >
-            <TwitterIcon className="text-accent transition-colors duration-150 hover:text-accent-foreground" />
-          </a>
-          <a
-            href={siteMetadata.linkedin}
-            target="_blank"
-            className="h-6 w-6"
-            aria-label="link to Linkedin"
-          >
-            <LinkedinIcon className="text-accent transition-colors duration-150 hover:text-accent-foreground" />
-          </a>
-        </div>
+      <div className="mt-8 flex items-center justify-between gap-4 text-sm text-soft">
+        <p>© {new Date().getFullYear()} Thimira Sadeesha</p>
+        <ul className="-mr-2 flex">
+          {LINKS.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="block p-2.5 transition-colors hover:text-accent"
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

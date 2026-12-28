@@ -1,7 +1,7 @@
 .next
 node_modules
-.env.local.example
-.env.
+.env
 .idea
 .husky
 .env.local
+*.tsbuildinfo
