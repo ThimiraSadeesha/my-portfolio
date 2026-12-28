@@ -1,60 +1,26 @@
-import { writeFileSync } from "fs";
-import { globby } from "globby";
-import prettier from "prettier";
+import { writeFileSync } from "node:fs";
 import { siteMetadata } from "../data/siteMetaData.mjs";
 
-async function generateSitemap() {
-  const prettierConfig = await prettier.resolveConfig(
-    "../../prettier.config.js",
-  );
+const PATHS = ["/", "/about", "/projects"];
 
-  const pages = await globby([
-    "src/pages/**/*.tsx",
-    "!src/pages/_*.tsx",
-    "!src/pages/api",
-    "!src/pages/404.tsx",
-  ]);
+const urls = PATHS.map(
+  (path) => `  <url>\n    <loc>${siteMetadata.siteUrl}${path}</loc>\n  </url>`,
+).join("\n");
 
-  const sitemap = `
-    <?xml version="1.0" encoding="UTF-8"?>
-        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            ${pages
-              .map((page) => {
-                const path = page
-                  .replace(".tsx", "")
-                  .replace("src/pages/", "/")
-                  .replace("/index", "");
-
-                // exclude dynamic routes
-                if (path.includes("[") || path.includes("]")) {
-                  return "";
-                }
-
-                return `
-                        <url>
-                            <loc>${siteMetadata.siteUrl}${path}</loc>
-                        </url>
-                    `;
-              })
-              .join("")}
-        </urlset>
-  `;
-
-  const formatted = prettier.format(sitemap, {
-    ...prettierConfig,
-    parser: "html",
-  });
-
-  writeFileSync("public/sitemap.xml", formatted);
-  writeFileSync("public/robots.txt", robotsTxt);
-
-  console.log(
-    "Successfully generated\n-> Sitemap at public/sitemap.xml\n-> Robots.txt at public/robots.txt",
-  );
-}
-
-const robotsTxt = `User-agent: *
+writeFileSync(
+  "public/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`,
+);
+writeFileSync(
+  "public/robots.txt",
+  `User-agent: *
 Allow: /
-Sitemap: ${siteMetadata.siteUrl}/sitemap.xml`;
+Sitemap: ${siteMetadata.siteUrl}/sitemap.xml
+`,
+);
 
-generateSitemap();
+console.log("Generated public/sitemap.xml and public/robots.txt");

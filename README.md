@@ -1,27 +1,26 @@
 # Thimira Sadeesha — Developer Portfolio
 
-A modern, high-performance developer portfolio built with Next.js 14, React, Tailwind CSS, and Framer Motion. This portfolio showcases projects dynamically sourced from GitHub, features a custom animated cursor trail, a fully functional contact form, and smooth page transitions.
+The portfolio of a Forward Deployed Software Engineer.
 
-## ✨ Features
+## Features
 
-- **Next.js 14 (App/Pages Router):** Optimized for static generation and blazing fast page loads.
-- **Dynamic GitHub Projects:** Uses `getStaticProps` (SSG) to fetch and display curated GitHub repositories seamlessly during the build process.
-- **Interactive Cursor Trail:** A smooth, reactive canvas-based cursor trail animation that enhances the visual experience.
-- **Advanced Animations:** Fluid page transitions, text reveals, and scroll-linked animations powered by Framer Motion.
-- **Contact Form Integration:** Fully functional contact form built securely with Nodemailer.
-- **Responsive & Accessible Design:** Crafted with Tailwind CSS to ensure a beautiful experience on mobile, tablet, and desktop devices.
-- **Dark/Light Mode:** First-class support for theme switching with `next-themes`.
-- **SEO Optimized:** Utilizes `next-seo` to ensure maximum metadata visibility for search engines.
+- **Animation:** cursor trail, scroll-drawn timeline and staggered reveals, all respecting reduced-motion settings.
+- **Curated projects:** the list lives in [`src/data/projects.ts`](src/data/projects.ts).
+- **Contact form:** Nodemailer, with validation and rate limiting.
+- **Light and dark themes**, keyboard focus styles and reduced-motion support.
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- **Framework:** [Next.js](https://nextjs.org/) (React 18)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Forms & Validation:** [Formik](https://formik.org/) & [Yup](https://github.com/jquense/yup)
-- **Email Service:** [Nodemailer](https://nodemailer.com/about/)
-- **Icons:** [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
-- **Language:** TypeScript
+Next.js 16 (Pages Router), React 19, TypeScript, Tailwind CSS 4, Motion, Nodemailer and Yup.
+
+## Editing content
+
+| To change | Edit |
+|---|---|
+| Role, experience, education, results | `src/data/profile.ts` |
+| Skills and tech icons | `src/data/tech.ts` |
+| Projects | `src/data/projects.ts` |
+| Name, links, page description | `src/data/siteMetaData.mjs` |
 
 ## 🚀 Getting Started
 
@@ -29,7 +28,7 @@ To run this project locally, follow these steps:
 
 ### Prerequisites
 
-You need [Node.js](https://nodejs.org/) installed on your machine.
+You need [Node.js](https://nodejs.org/) 20.9 or newer installed on your machine.
 
 ### Installation
 
@@ -45,7 +44,7 @@ You need [Node.js](https://nodejs.org/) installed on your machine.
    ```
 
 3. **Configure Environment Variables:**
-   Create a `.env.local` file in the root directory and add the following keys. This is required for the contact form to function locally:
+   Copy `.env.local.example` to `.env.local` and fill in the following keys. Never put real values in the example file. This is required for the contact form to function locally:
    ```env
    GMAIL_USER=your_gmail_address@gmail.com
    GMAIL_APP_PASSWORD=your_16_character_app_password
@@ -69,9 +68,8 @@ npm run build
 ```
 
 This command will:
-1. Fetch the latest repositories from your curated GitHub list.
-2. Compile all files into static HTML/CSS/JS.
-3. Automatically generate a `sitemap.xml` and `robots.txt` file setup for search engine crawling.
+1. Compile all files into static HTML/CSS/JS.
+2. Automatically generate a `sitemap.xml` and `robots.txt` file setup for search engine crawling.
 
 You can then test the production build locally with:
 ```bash
@@ -83,4 +81,4 @@ npm run start
 **Thimira Sadeesha**
 - [GitHub](https://github.com/ThimiraSadeesha)
 - [Medium](https://sadeesha.medium.com/)
-- [LinkedIn](#) *(Add your link here)*
+- [LinkedIn](https://www.linkedin.com/in/thimirasadeesha/)

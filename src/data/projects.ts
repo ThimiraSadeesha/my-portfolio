@@ -1,107 +1,130 @@
-import {type ProjectCardProps} from "@/components/projects/project-card";
-import {type ProjectShowcaseListItem} from "@/components/projects/project-showcase-list";
+import type { Tech } from "@/data/tech";
 
+/**
+ * Everything on /projects comes from this list, in this order.
+ */
+export type Project = {
+  /** Exact GitHub repository name. Leave out when the code is not public. */
+  repo?: string;
+  name: string;
+  description: string;
+  stack: Tech[];
+  /** Extra link, e.g. a live site or npm page. */
+  link?: { label: string; href: string };
+  /** Shown on the home page. */
+  featured?: boolean;
+};
 
-export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = [
-    {
-        index: 0,
-        title: "Accident Detection",
-        href: "/projects",
-        tags: ["Flutter", "MQTT", "IOT", "NestJs", "MySql"],
-        image: {
-            LIGHT: "images/project/accci.png",
-            DARK: "images/project/accci.png",
-        },
-    },
-    {
-        index: 1,
-        title: "Lawyer Plus",
-        href: "/projects",
-        tags: [
-            "PHP",
-            "HTML",
-            "CSS",
-            "Boostrap",
-            "Ajax",
-            "Jquery",
-            "MySql",
+export const GITHUB_USERNAME = "ThimiraSadeesha";
 
-        ],
-        // newspaper-app
-        image: {
-            LIGHT: "/images/project/lawyerplus4.png",
-            DARK: "/images/project/lawyerplus4.png",
-        },
-    },
-    {
-        index: 2,
-        title: "Distributor App",
-        href: "/projects",
-        tags: ["Android", "MySql", "Sqlite", "JSON", "PHP", "API"],
-        image: {
-            LIGHT: "/images/project/newspaper-app.png",
-            DARK: "/images/project/newspaper-app.png",
-        },
-    },
-];
+export const repoUrl = (repo: string) =>
+  `https://github.com/${GITHUB_USERNAME}/${repo}`;
 
-export const PROJECTS_CARD: ProjectCardProps[] = [
-    {
-        name: "Accident Detection",
-        favicon: "/images/project/icon/f.ico",
-        imageUrl: [
-            "images/project/accci.png"
-        ],
-        description:
-            " Developed an IoT-based accident detection system using ESP32, MPU6050, ADXL345, SW420 sensors, and SIM800L. Detected accidents trigger alerts via buzzer and emergency messages. Data processed through Mosquitto MQTT broker, Node-RED, and NestJS, stored in MySQL, and displayed in a Flutter app for real-time updates and analysis.",
-        sourceCodeHref: "https://github.com/SadeeshThimira1/AccidentDetectionSystem.git",
-    },
-    {
-        name: "Lawyer Plus",
-        favicon: "/images/project/icon/p.ico",
-        imageUrl: [
-            "/images/project/lawyerplus2.png",
-            "/images/project/lawyerplus1.png",
-
-
-        ],
-        description:
-            "The LawyerPlus Lawyer Client system enhances legal practice efficiency with features like client management, case tracking, document management, integrated communication tools, billing and invoicing, a robust calendar with reminders, and role-based access control for data security.",
-        sourceCodeHref: "https://github.com/SadeeshThimira1/LaywerPlus_System.git",
-    },
-    {
-        name: "News Paper Distributor",
-        favicon: "/images/project/icon/an.ico",
-        imageUrl: [
-            "/images/project/paprs.png",
-            "/images/project/news2.png",
-
-        ],
-        description:
-            "Developed an Android app in Java for newspaper distributors, featuring trip management, route optimization, secure login, and map integration for real-time delivery tracking. Utilized JSON/XML for data exchange with a PHP server and SQLite for local data storage.",
-        sourceCodeHref: "https://github.com/SadeeshThimira1/Android_APP.git",
-    },
-    {
-        name: "Inventory Management",
-        favicon: "/images/project/icon/c.ico",
-        imageUrl: [
-            "/images/project/Inventory.jpg",
-
-        ],
-        description:
-            "Created a standalone inventory management application using C# and MySQL, featuring comprehensive inventory functions, report generation, and data storage. Integrated communication tools, billing and invoicing, a robust calendar with reminders, and role-based access control for data security.",
-        sourceCodeHref: "https://github.com/SadeeshThimira1/Furniture_POS-System.git",
-    },
-    {
-        name: "ToDo APP",
-        favicon: "/images/project/icon/a.ico",
-        imageUrl: [
-            "/images/project/todo.png",
-        ],
-        description:
-            "Developed a to-do app using Angular, NestJS, TypeORM, and MySQL to efficiently manage tasks.",
-        sourceCodeHref: "https://github.com/SadeeshThimira1/Todo_App.git",
-    },
-
-
+export const PROJECTS: Project[] = [
+  {
+    repo: "aws-simulation",
+    name: "CloudSim",
+    description:
+      "An AWS-style cloud you can run on a laptop. It has a real IAM policy engine, VPC routing, load balancing and auto scaling, plus guided labs that check your work against live simulator state.",
+    stack: ["Go", "Rust", "Next.js", "SQLite"],
+    featured: true,
+  },
+  {
+    name: "Pocket",
+    description:
+      "A free monthly budget planner. It works out what you really saved, splits spending into needs and wants, spreads big bills over the months before they are due, and imports your Excel budget.",
+    stack: ["Next.js"],
+    link: { label: "Live", href: "https://pocket.auren.rest/" },
+    featured: true,
+  },
+  {
+    repo: "k8s-config",
+    name: "K3s cluster",
+    description:
+      "The source of truth for the Kubernetes cluster I run myself. A push builds the image, updates the Kustomize overlay and deploys it, with a reviewer required before production.",
+    stack: ["Kubernetes", "GitHub Actions", "Grafana"],
+    featured: true,
+  },
+  {
+    repo: "repliq-db-cli",
+    name: "Repliq DB",
+    description:
+      "A command-line tool that backs up and copies whole MySQL databases, including views, triggers, stored procedures and events. Published on npm and Homebrew.",
+    stack: ["TypeScript", "Node.js", "MySQL"],
+    link: { label: "npm", href: "https://www.npmjs.com/package/repliq-db" },
+    featured: true,
+  },
+  {
+    repo: "zent-app",
+    name: "Zent",
+    description:
+      "A dashboard for watching remote Linux servers and managing their Docker containers over SSH, with every API payload encrypted using AES-256-GCM.",
+    stack: ["Next.js", "Docker"],
+    link: { label: "Live", href: "https://zent.auren.rest/login" },
+    featured: true,
+  },
+  {
+    repo: "Accident-Detection-Mobile-App",
+    name: "Accident Detection",
+    description:
+      "Sensors on an ESP32 detect a crash, and the app alerts emergency contacts with the exact location. Includes a NestJS API and an Angular dashboard.",
+    stack: ["Flutter", "NestJS", "MQTT"],
+  },
+  {
+    repo: "tcp-from-scratch",
+    name: "TCP from scratch",
+    description:
+      "A raw TCP server that parses HTTP requests and routes them by hand, with no framework.",
+    stack: ["Go"],
+  },
+  {
+    repo: "n8n-automations",
+    name: "Recruitment pipeline",
+    description:
+      "Scores incoming CVs with an LLM, books interviews in Google Calendar, and logs every candidate to Airtable.",
+    stack: ["n8n", "Airtable"],
+  },
+  {
+    repo: "lumilogger",
+    name: "Lumi Logger",
+    description:
+      "A small logging library for Node.js with coloured console output, file persistence and full type definitions.",
+    stack: ["TypeScript", "Node.js"],
+    link: { label: "npm", href: "https://www.npmjs.com/package/lumilogger" },
+  },
+  {
+    repo: "fullstack-kubernetes-lab",
+    name: "Kubernetes lab",
+    description:
+      "A full-stack app on Minikube with horizontal pod autoscaling and load tests to prove it scales.",
+    stack: ["Next.js", "NestJS", "MySQL", "Kubernetes"],
+  },
+  {
+    repo: "postgres-replication-docker",
+    name: "Postgres replication",
+    description:
+      "Streaming replication with one primary and two replicas in Docker Compose, with tutorials and troubleshooting notes.",
+    stack: ["PostgreSQL", "Docker"],
+  },
+  {
+    repo: "nest-api-ci-cd-pipeline",
+    name: "Nest pipeline",
+    description:
+      "A GitHub Actions pipeline that deploys a NestJS API to a VPS with Docker Compose.",
+    stack: ["GitHub Actions", "NestJS", "Docker"],
+  },
+  {
+    repo: "lawyer-plus-app",
+    name: "Lawyer Plus",
+    description:
+      "Practice management for law firms: clients, cases, documents, billing and calendar, with role-based access.",
+    stack: ["PHP", "MySQL", "Bootstrap"],
+  },
+  {
+    repo: "Newspaper-Distribution-Mobile-App",
+    name: "Distributor App",
+    description:
+      "An Android app for newspaper distributors to plan trips, follow routes on a map and keep delivery records.",
+    stack: ["Android", "PHP", "SQLite"],
+  },
 ];

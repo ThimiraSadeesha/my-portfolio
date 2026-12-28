@@ -2,7 +2,7 @@ import { NextApiRequest, NextApiResponse } from "next";
 
 import { ValidationError } from "yup";
 
-import { mailValidationSchema } from "@/components/contact-form/contact-form";
+import { mailSchema, type MailValues } from "@/utility/mail-schema";
 import { rateLimiterApi, getUserId } from "@/utility/rate-limiter";
 import { sendMail } from "@/utility/sendMail";
 
@@ -16,13 +16,6 @@ const limiter = rateLimiterApi({
   getUserId,
 });
 
-export type MailRequestBody = {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-};
-
 const handler = async (
   req: NextApiRequest,
   res: NextApiResponse<{ status: number; message: string | string[] }>,
@@ -30,19 +23,18 @@ const handler = async (
   try {
     const { method } = req;
     if (method !== "POST") {
-      res.status(400).json({
+      res.status(405).json({
         status: 405,
         message: `[${method}] is not allowed`,
       });
       return;
     }
-    const body: MailRequestBody = req.body;
-
     const isRateLimited = await limiter.check(res, req, REQUEST_PER_HOUR);
     if (isRateLimited.status !== 200) return;
 
+    let body: MailValues;
     try {
-      await mailValidationSchema.validate(body, { abortEarly: false });
+      body = await mailSchema.validate(req.body, { abortEarly: false });
     } catch (validationError) {
       if (validationError instanceof ValidationError) {
         res.status(422).json({
@@ -62,14 +54,13 @@ const handler = async (
 
     const response = await sendMail(name, email, subject, message);
     res.status(response.status).send(response);
-  } catch (error: any) {
-    if (error?.status === 429) {
+  } catch (error) {
+    const status = (error as { status?: number } | null)?.status;
+    if (status === 429) {
       res.status(429).json({ status: 429, message: "Rate limit exceeded" });
     } else {
-      res.status(error.status || 500).json({
-        status: 500,
-        message: error.message || "Internal server error",
-      });
+      console.error("sendmail error:", error);
+      res.status(500).json({ status: 500, message: "Internal server error" });
     }
   }
 };

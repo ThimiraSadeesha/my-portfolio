@@ -1,36 +1,91 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+}
+
+:root {
+  --ground: #ffffff;
+  --ink: #14181b;
+  --soft: #566168;
+  --line: #e3e9ea;
+  --tint: #edf5f5;
+  --accent: hsl(183 65% 30%);
+  --on-accent: #ffffff;
+}
+
+.dark {
+  --ground: #0b0e10;
+  --ink: #f1f4f5;
+  --soft: #9ba7ad;
+  --line: #20282c;
+  --tint: #12191b;
+  --accent: hsl(183 48% 56%);
+  --on-accent: #0b0e10;
+}
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --border: 240 5.9% 90%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --accent: 183 65% 35%;
-    --accent-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --accent: 183 63% 40%;
-    --accent-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-  }
-
-  * {
-    @apply border-border;
+  html {
+    scroll-behavior: smooth;
   }
   body {
-    @apply min-h-screen bg-background text-foreground;
+    @apply bg-ground font-sans text-ink antialiased;
   }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 5rem);
+}
+
+@utility heading {
+  @apply text-4xl font-bold tracking-tight text-accent sm:text-5xl lg:text-6xl;
+}
+
+/* Solid teal block that stays teal in both themes. */
+@utility teal-block {
+  background: hsl(183 65% 27%);
+  color: #ffffff;
+}
+
+@utility button {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-on-accent transition-transform hover:scale-[1.04] disabled:opacity-60;
+}
+
+@utility button-quiet {
+  @apply inline-flex items-center justify-center rounded-full border border-accent/40 bg-ground px-6 py-3 font-semibold text-accent transition-[scale,background-color] hover:scale-[1.04] hover:bg-tint;
 }

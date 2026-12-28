@@ -1,10 +1,12 @@
-import { Html, Head, Main, NextScript } from "next/document";
+import { Head, Html, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html lang="en">
-      <Head />
-      <body className="bg-background text-zinc-950 antialiased selection:bg-accent selection:text-background">
+    <Html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <Head>
+        <link rel="icon" href="/static/favicon.png" type="image/png" />
+      </Head>
+      <body>
         <Main />
         <NextScript />
       </body>
