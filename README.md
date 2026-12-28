@@ -28,7 +28,7 @@ To run this project locally, follow these steps:
 
 ### Prerequisites
 
-You need [Node.js](https://nodejs.org/) 20.9 or newer installed on your machine.
+You need [Node.js](https://nodejs.org/) 26 installed on your machine.
 
 ### Installation
 
